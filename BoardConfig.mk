@@ -90,7 +90,9 @@ TARGET_KERNEL_SOURCE := kernel/realme/RMX2185
 TARGET_KERNEL_CONFIG := oppo6765_defconfig
 TARGET_KERNEL_CLANG_COMPILE := true
 TARGET_KERNEL_CLANG_VERSION := proton-clang
-TARGET_KERNEL_CLANG_PATH := $(BUILD_TOP)/prebuilts/clang/host/linux-x86/proton-clang
+# BUILD_TOP is set later by vendor/lineage/config/BoardConfigKernel.mk, so use
+# the build top directory directly here.
+TARGET_KERNEL_CLANG_PATH := $(abspath .)/prebuilts/clang/host/linux-x86/proton-clang
 TARGET_KERNEL_LLVM_BINUTILS := false
 BOARD_KERNEL_IMAGE_NAME := Image.gz
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
