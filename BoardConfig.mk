@@ -1,7 +1,9 @@
 #
-# Copyright (C) 2018-2022 ArrowOS
+# Copyright (C) 2018-2025 ArrowOS / LineageOS
 #
 # SPDX-License-Identifier: Apache-2.0
+#
+# Ported to LineageOS 22.2 (Android 15) from picasso09's lineage-21 tree.
 #
 
 DEVICE_PATH := device/realme/RMX2185
@@ -88,8 +90,7 @@ TARGET_KERNEL_SOURCE := kernel/realme/RMX2185
 TARGET_KERNEL_CONFIG := oppo6765_defconfig
 TARGET_KERNEL_CLANG_COMPILE := true
 TARGET_KERNEL_CLANG_VERSION := proton-clang
-TARGET_KERNEL_CLANG_PATH := $(shell pwd)/prebuilts/clang/host/linux-x86/proton-clang
-TARGET_KERNEL_ADDITIONAL_FLAGS += HOSTCFLAGS=" -fuse-ld=lld -Wno-unused-command-line-argument"
+TARGET_KERNEL_CLANG_PATH := $(BUILD_TOP)/prebuilts/clang/host/linux-x86/proton-clang
 TARGET_KERNEL_LLVM_BINUTILS := false
 BOARD_KERNEL_IMAGE_NAME := Image.gz
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
@@ -168,10 +169,15 @@ VENDOR_SECURITY_PATCH := 2021-04-05
 
 # Sepolicy
 include device/mediatek/sepolicy_vndr/SEPolicy.mk
+include device/lineage/sepolicy/libperfmgr/sepolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/public
-SELINUX_IGNORE_NEVERALLOWS := true # pepeq
+# Legacy MTK policy still trips A15 neverallows; remove once the policy is fixed.
+SELINUX_IGNORE_NEVERALLOWS := true
+
+# Vibrator
+TARGET_VIBRATOR_SUPPORTS_EFFECTS := true
 
 # Wifi
 WPA_SUPPLICANT_VERSION := VER_0_8_X

@@ -16,7 +16,9 @@ $(call inherit-product, vendor/realme/RMX2185/RMX2185-vendor.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
 
 # IMS
-$(call inherit-product, vendor/realme/RMX2185-ims/RMX2185-ims.mk)
+# vendor/realme/RMX2185-ims is no longer available upstream; keep this optional
+# until IMS blobs (ImsService.apk + mediatek-ims jars) are restored from RUI2 stock.
+$(call inherit-product-if-exists, vendor/realme/RMX2185-ims/RMX2185-ims.mk)
 
 PRODUCT_SHIPPING_API_LEVEL := 29
 
@@ -98,8 +100,7 @@ PRODUCT_PACKAGES += \
 
 # Charger
 PRODUCT_PACKAGES += \
-    charger_res_images_vendor \
-    product_charger_res_images_vendor
+    charger_res_images_vendor
 
 # Configstore
 PRODUCT_PACKAGES += \
@@ -248,8 +249,13 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/handheld_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/handheld_core_hardware.xml
 
 # Power
+# hardware/mediatek dropped power-libperfmgr after lineage-20; use the generic
+# LineageOS libperfmgr Power HAL on A15 instead.
 PRODUCT_PACKAGES += \
-    android.hardware.power-service.mediatek-libperfmgr
+    android.hardware.power-service.lineage-libperfmgr
+
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/configs/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
 
 PRODUCT_PACKAGES += \
     libmtkperf_client_vendor \
@@ -273,7 +279,6 @@ PRODUCT_COMPATIBLE_PROPERTY_OVERRIDE := true
 
 # Protobuf
 PRODUCT_PACKAGES += \
-    libprotobuf-cpp-full-3.9.1-vendorcompat \
     libprotobuf-cpp-full-vendorcompat \
     libprotobuf-cpp-lite-vendorcompat
 
@@ -340,6 +345,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_SOONG_NAMESPACES += \
     hardware/google/interfaces \
     hardware/google/pixel \
+    hardware/lineage/interfaces/power-libperfmgr \
     hardware/mediatek \
     $(DEVICE_PATH)
 
@@ -357,7 +363,7 @@ PRODUCT_PACKAGES += \
     android.hardware.usb@1.0-service.RMX2185
 
 # Vibrator
-TARGET_VIBRATOR_SUPPORTS_EFFECTS := true
+$(call soong_config_set,mediatek_vibrator,supports_effects,true)
 PRODUCT_PACKAGES += \
     android.hardware.vibrator-service.mediatek
 

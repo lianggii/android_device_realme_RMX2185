@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2018-2022 Lineage OS
+# Copyright (C) 2018-2025 Lineage OS
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -13,7 +13,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/non_ab_device.mk)
 $(call inherit-product, device/realme/RMX2185/device.mk)
 
 # Inherit some common Lineage OS stuff.
-$(call inherit-product, vendor/lineage/config/common.mk)
+$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
 # Device identifier. This must come after all inclusions.
 PRODUCT_NAME := lineage_RMX2185

@@ -23,3 +23,24 @@ Release Month | 2020, June 30 (RMX2185), 2020, August 14 (RMX2189), 2020, July 2
 ![Realme C12](https://fdn2.gsmarena.com/vv/pics/realme/realme-c12-2.jpg "Realme C12")
 
 Copyright (C) 2023 Arrow OS
+
+LineageOS 22.2 (Android 15) Port Notes
+-------------------------------------
+
+This tree is being forward-ported from LineageOS 21 (Android 14) to
+LineageOS 22.2 (Android 15) on branch `lineage-22.2`.
+
+Key A15 changes:
+- Product inherits `vendor/lineage/config/common_full_phone.mk`.
+- `vendor/realme/RMX2185-ims` is optional (`inherit-product-if-exists`); the
+  upstream IMS repo is currently unavailable (404).
+- Power HAL uses `android.hardware.power-service.lineage-libperfmgr` with
+  `configs/powerhint.json` and `device/lineage/sepolicy/libperfmgr`.
+- Removed A15-removed modules: `product_charger_res_images_vendor`,
+  `libprotobuf-cpp-full-3.9.1-vendorcompat`.
+- Vibrator soong config is set explicitly for `mediatek_vibrator`.
+- Kernel clang path uses `$(BUILD_TOP)`; GCC 4.9 binutils comes from the
+  LineageOS 22.2 manifest snippet.
+
+See `PORTING_A15.md` in the workspace root for build instructions, missing
+blobs (IMS), and known follow-ups.
