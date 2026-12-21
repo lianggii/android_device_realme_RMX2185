@@ -150,8 +150,11 @@ TARGET_USERIMAGES_USE_EXT4 := true
 
 BOARD_MAIN_SIZE := 6681526272 # ( BOARD_SUPER_PARTITION_SIZE - 4MB )
 BOARD_SUPER_PARTITION_SIZE := 6685720576
+# This device is non-A/B (dedicated boot/recovery/cache, no slotted partitions).
+# The build system defaults AB_OTA_UPDATER to true, which makes check_partition_sizes
+# treat super as 2 slots and halve the limit, so declare it explicitly.
+AB_OTA_UPDATER := false
 BOARD_SUPER_PARTITION_GROUPS := main
-BOARD_SUPER_PARTITION_ERROR_LIMIT := 6979321856
 BOARD_MAIN_PARTITION_LIST := product vendor system system_ext odm
 
 # Properties
