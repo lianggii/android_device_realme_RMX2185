@@ -1,3 +1,8 @@
+hidl_package_root {
+    name: "vendor.oplus.hardware",
+    path: "device/realme/RMX2185/interfaces",
+}
+
 // These interfaces are provided by the RUI2 vendor prebuilts, not generated
 // from .hal sources in this tree. Register their descriptors with the standard
 // HIDL metadata mechanism used by host_init_verifier. Keep the vendor init RCs
