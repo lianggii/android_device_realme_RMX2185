@@ -31,8 +31,8 @@ TARGET_BOOT_ANIMATION_RES := 720
 # Build info
 BUILD_FINGERPRINT := "realme/RMX2185/RMX2185:11/RP1A.200720.011/1656996364941:user/release-keys"
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    PRODUCT_NAME=RMX2185 \
-    PRIVATE_BUILD_DESC="sys_oplus_mssi_64_cn-user 11 RP1A.200720.011 1609743540423 release-keys"
+    DeviceProduct=RMX2185 \
+    BuildDesc="sys_oplus_mssi_64_cn-user 11 RP1A.200720.011 1609743540423 release-keys"
 
 PRODUCT_GMS_CLIENTID_BASE := android-realme
 
