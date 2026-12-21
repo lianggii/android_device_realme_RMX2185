@@ -1,4 +1,16 @@
-hidl_package_root {
-    name: "vendor.oplus.hardware",
-    path: "device/realme/RMX2185/interfaces",
+// These interfaces are provided by the RUI2 vendor prebuilts, not generated
+// from .hal sources in this tree. Register their descriptors with the standard
+// HIDL metadata mechanism used by host_init_verifier. Keep the vendor init RCs
+// and ABI-compatible proprietary interface libraries unchanged.
+prebuilt_hidl_interfaces {
+    name: "hidl_realme_RMX2185_vendor_interfaces",
+    interfaces: [
+        "vendor.mediatek.hardware.aee@1.0::IAee",
+        "vendor.mediatek.hardware.atci@1.0::IAtcid",
+        "vendor.mediatek.hardware.mdmonitor@1.0::IMDMonitorService",
+        "vendor.mediatek.hardware.mtkcodecservice@1.1::IMtkCodecService",
+        "vendor.mediatek.hardware.pplagent@1.0::IPplAgent",
+        "vendor.mediatek.hardware.wifi.supplicant@2.0::ISupplicant",
+        "vendor.oplus.hardware.wifi.supplicant@2.0::IOplusSupplicant",
+    ],
 }
