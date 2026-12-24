@@ -36,9 +36,8 @@ Fork layout (github.com/lianggii):
 - `android_device_realme_RMX2185` (this repo), branch `lineage-22.2`
 - `android_vendor_realme_RMX2185`, branch `lineage-22.2` (RUI2 blobs migrated
   to Soong prebuilt modules for A15)
-- Kernel is still taken from `picasso09/android_kernel_RMX2185` (branch
-  `c05-clang18`); the BPF fix in `kernel/bpf/arraymap.c` has not been pushed
-  to a fork yet.
+- Kernel: `lianggii/android_kernel_RMX2185`, branch `c05-clang18` (fork of
+  picasso09, carries the BPF `kernel/bpf/arraymap.c` fix).
 
 Key A15 changes:
 - Product inherits `vendor/lineage/config/common_full_phone.mk`.
