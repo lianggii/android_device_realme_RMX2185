@@ -22,13 +22,23 @@ Release Month | 2020, June 30 (RMX2185), 2020, August 14 (RMX2189), 2020, July 2
 
 ![Realme C12](https://fdn2.gsmarena.com/vv/pics/realme/realme-c12-2.jpg "Realme C12")
 
-Copyright (C) 2023 Arrow OS
+Copyright (C) 2023 Arrow OS. Device tree originally by picasso09, forked and
+forward-ported to LineageOS 22.2 by lianggii.
 
 LineageOS 22.2 (Android 15) Port Notes
 -------------------------------------
 
-This tree is being forward-ported from LineageOS 21 (Android 14) to
-LineageOS 22.2 (Android 15) on branch `lineage-22.2`.
+This tree is a forward-port of the LineageOS 21 (Android 14) tree to
+LineageOS 22.2 (Android 15) on branch `lineage-22.2`. It is still a work in
+progress and has not produced a booting native build yet.
+
+Fork layout (github.com/lianggii):
+- `android_device_realme_RMX2185` (this repo), branch `lineage-22.2`
+- `android_vendor_realme_RMX2185`, branch `lineage-22.2` (RUI2 blobs migrated
+  to Soong prebuilt modules for A15)
+- Kernel is still taken from `picasso09/android_kernel_RMX2185` (branch
+  `c05-clang18`); the BPF fix in `kernel/bpf/arraymap.c` has not been pushed
+  to a fork yet.
 
 Key A15 changes:
 - Product inherits `vendor/lineage/config/common_full_phone.mk`.
@@ -44,3 +54,9 @@ Key A15 changes:
 
 See `PORTING_A15.md` in the workspace root for build instructions, missing
 blobs (IMS), and known follow-ups.
+
+Build notes:
+- Sync with `repo init -u https://github.com/LineageOS/android.git -b lineage-22.2`
+  then copy `.repo/local_manifests/lineage-22.xml` and pass `--local-manifest`.
+- Lunch target: `lineage_RMX2185-userdebug`.
+- `SELINUX_IGNORE_NEVERALLOWS` is still in use, so build `userdebug`/`eng` only.
